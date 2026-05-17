@@ -100,3 +100,16 @@
     color: var(--text-primary);
     margin-bottom: 1rem;
 }
+
+/* Responsive grid for dashboard charts */
+.grid-charts {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 1.5rem;
+}
+
+@media (max-width: 900px) {
+    .grid-charts {
+        grid-template-columns: 1fr;
+    }
+}

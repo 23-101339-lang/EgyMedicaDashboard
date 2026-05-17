@@ -2,6 +2,8 @@
     display: flex;
     min-height: 100vh;
     background: var(--bg-base);
+    position: relative;
+    overflow-x: hidden;
 }
 
 .main-area {
@@ -9,7 +11,6 @@
     display: flex;
     flex-direction: column;
     min-width: 0;
-    transition: margin-left 0.3s;
 }
 
 .page-content {
@@ -18,8 +19,29 @@
     overflow-y: auto;
 }
 
+/* Sidebar Backdrop for Mobile */
+.sidebar-backdrop {
+    display: none;
+}
+
 @media (max-width: 768px) {
     .page-content {
-        padding: 1rem;
+        padding: 1.25rem 1rem;
     }
+
+    .sidebar-backdrop {
+        display: block;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.6);
+        backdrop-filter: blur(4px);
+        -webkit-backdrop-filter: blur(4px);
+        z-index: 99; /* Just below sidebar (100) */
+        animation: fadeIn 0.2s ease-out;
+    }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
 }

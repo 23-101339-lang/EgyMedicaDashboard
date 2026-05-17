@@ -55,7 +55,7 @@ const Overview = () => {
             </div>
 
             {/* Charts row */}
-            <div className="grid grid-2 mb-8" style={{ gridTemplateColumns: '2fr 1fr' }}>
+            <div className="grid-charts mb-8">
                 <div className="card">
                     <p className="section-title">Booking Trend</p>
                     <ResponsiveContainer width="100%" height={220}>
@@ -103,24 +103,26 @@ const Overview = () => {
                 ) : recentBookings.length === 0 ? (
                     <p className="text-muted" style={{ textAlign: 'center', padding: '2rem 0' }}>No bookings yet.</p>
                 ) : (
-                    <table className="data-table" style={{ marginTop: '0.75rem' }}>
-                        <thead>
-                            <tr>
-                                <th>Name</th><th>Email</th><th>Pass</th><th>Status</th><th>Date</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            {recentBookings.map(b => (
-                                <tr key={b.id}>
-                                    <td>{b.full_name}</td>
-                                    <td className="text-secondary">{b.email}</td>
-                                    <td><Badge value={b.pass_type} /></td>
-                                    <td><Badge value={b.status} /></td>
-                                    <td className="text-secondary">{new Date(b.created_at).toLocaleDateString()}</td>
+                    <div className="table-wrapper" style={{ marginTop: '0.75rem' }}>
+                        <table className="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Name</th><th>Email</th><th>Pass</th><th>Status</th><th>Date</th>
                                 </tr>
-                            ))}
-                        </tbody>
-                    </table>
+                            </thead>
+                            <tbody>
+                                {recentBookings.map(b => (
+                                    <tr key={b.id}>
+                                        <td>{b.full_name}</td>
+                                        <td className="text-secondary">{b.email}</td>
+                                        <td><Badge value={b.pass_type} /></td>
+                                        <td><Badge value={b.status} /></td>
+                                        <td className="text-secondary">{new Date(b.created_at).toLocaleDateString()}</td>
+                                    </tr>
+                                ))}
+                            </tbody>
+                        </table>
+                    </div>
                 )}
             </div>
         </div>
